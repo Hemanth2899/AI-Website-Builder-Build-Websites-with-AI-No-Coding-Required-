@@ -1,0 +1,411 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized platform administrator record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account and profile metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "company": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] },
+        "aiCreditsUsed": { "type": "number" },
+        "aiCreditsLimit": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "plan", "aiCreditsUsed", "aiCreditsLimit", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Workspace project grouping one or more websites",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "createdAt", "updatedAt"]
+    },
+    "Website": {
+      "title": "Website",
+      "description": "AI-generated or template-cloned website project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "maxLength": 200 },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "industry": { "type": "string", "maxLength": 80 },
+        "theme": { "type": "object", "properties": {} },
+        "seo": { "type": "object", "properties": {} },
+        "publishedVersionId": { "type": "string", "maxLength": 128 },
+        "visitorCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "name", "slug", "status", "createdAt", "updatedAt"]
+    },
+    "WebsitePage": {
+      "title": "WebsitePage",
+      "description": "Individual page within a website",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "path": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "orderIndex": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "ogImage": { "type": "string", "maxLength": 1000 },
+        "customHtml": { "type": "string", "maxLength": 200000 },
+        "customCss": { "type": "string", "maxLength": 100000 },
+        "customTsx": { "type": "string", "maxLength": 200000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "websiteId", "ownerId", "title", "path", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "WebsiteComponent": {
+      "title": "WebsiteComponent",
+      "description": "Structured editable section or component block inside a website page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "type": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "orderIndex": { "type": "number" },
+        "locked": { "type": "boolean" },
+        "props": { "type": "object", "properties": {} },
+        "styles": { "type": "object", "properties": {} },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "websiteId", "pageId", "ownerId", "type", "label", "orderIndex", "locked", "createdAt", "updatedAt"]
+    },
+    "WebsiteVersion": {
+      "title": "WebsiteVersion",
+      "description": "Immutable snapshot of a website publish or checkpoint",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "versionNumber": { "type": "number" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "snapshotSummary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "websiteId", "ownerId", "versionNumber", "label", "createdAt"]
+    },
+    "PublishedSite": {
+      "title": "PublishedSite",
+      "description": "Publicly accessible sanitized published website snapshot keyed by slug",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "ogImage": { "type": "string", "maxLength": 1000 },
+        "sanitizedHtml": { "type": "string", "maxLength": 400000 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "websiteId", "ownerId", "name", "sanitizedHtml", "publishedAt", "updatedAt"]
+    },
+    "Template": {
+      "title": "Template",
+      "description": "Starter website template in the Template Library",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "featured": { "type": "boolean" },
+        "theme": { "type": "object", "properties": {} },
+        "pages": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "description", "featured", "createdAt", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded or curated media asset in the Media Library",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500000 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sourceType": { "type": "string", "enum": ["upload", "url", "studio"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "url", "mimeType", "sourceType", "createdAt"]
+    },
+    "AiGeneration": {
+      "title": "AiGeneration",
+      "description": "Audit log of AI prompt executions and refinements",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "maxLength": 200 },
+        "websiteId": { "type": "string", "maxLength": 128 },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "actionType": { "type": "string", "enum": ["generate_site", "edit_section", "generate_copy", "seo_optimize"] },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["success", "error"] },
+        "durationMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "prompt", "model", "actionType", "status", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Visitor pageview telemetry for published websites",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pagePath": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deviceType": { "type": "string", "enum": ["desktop", "tablet", "mobile"] },
+        "referrer": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "websiteId", "ownerId", "slug", "pagePath", "deviceType", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription plan and usage quota record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] },
+        "status": { "type": "string", "enum": ["active", "canceled", "past_due"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "annual"] },
+        "monthlyAiLimit": { "type": "number" },
+        "siteLimit": { "type": "number" },
+        "priceUsd": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "plan", "status", "billingCycle", "monthlyAiLimit", "siteLimit", "priceUsd", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Simulated Stripe checkout transaction and invoice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] },
+        "amountUsd": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["paid", "refunded", "failed"] },
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "cardLast4": { "type": "string", "maxLength": 4 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "plan", "amountUsd", "currency", "status", "invoiceNumber", "createdAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Collaborator membership on a website",
+      "type": "object",
+      "properties": {
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "editor", "viewer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["websiteId", "ownerId", "memberUid", "email", "role", "createdAt"]
+    },
+    "Invitation": {
+      "title": "Invitation",
+      "description": "Pending or accepted team workspace invitation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "websiteName": { "type": "string", "maxLength": 120 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "inviterEmail": { "type": "string", "maxLength": 200 },
+        "inviteeEmail": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["editor", "viewer"] },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "websiteId", "websiteName", "ownerId", "inviterEmail", "inviteeEmail", "role", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app user notification alert",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["publish", "ai", "team", "billing", "support", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "message", "category", "read", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support ticket and admin response",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["builder", "ai", "publishing", "billing", "account"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "subject", "category", "priority", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-managed global platform settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "maintenanceMode": { "type": "boolean" },
+        "defaultModel": { "type": "string", "maxLength": 80 },
+        "freeAiQuota": { "type": "number" },
+        "proAiQuota": { "type": "number" },
+        "allowPublicSignups": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "maintenanceMode", "defaultModel", "freeAiQuota", "proAiQuota", "allowPublicSignups", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role records"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and usage documents"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "User workspace projects"
+    },
+    "/websites/{websiteId}": {
+      "schema": { "$ref": "#/entities/Website" },
+      "description": "User websites"
+    },
+    "/websites/{websiteId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/WebsitePage" },
+      "description": "Website pages"
+    },
+    "/websites/{websiteId}/components/{componentId}": {
+      "schema": { "$ref": "#/entities/WebsiteComponent" },
+      "description": "Structured section components inside website pages"
+    },
+    "/websites/{websiteId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/WebsiteVersion" },
+      "description": "Publish and checkpoint version history"
+    },
+    "/websites/{websiteId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Website collaborators"
+    },
+    "/publishedSites/{slug}": {
+      "schema": { "$ref": "#/entities/PublishedSite" },
+      "description": "Sanitized public snapshots of published websites"
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/Template" },
+      "description": "Starter template library"
+    },
+    "/mediaAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Uploaded and curated media assets"
+    },
+    "/aiGenerations/{generationId}": {
+      "schema": { "$ref": "#/entities/AiGeneration" },
+      "description": "AI prompt generation history"
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Visitor analytics events for published websites"
+    },
+    "/subscriptions/{userId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User subscription tiers"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Simulated Stripe payment invoices"
+    },
+    "/invitations/{invitationId}": {
+      "schema": { "$ref": "#/entities/Invitation" },
+      "description": "Team workspace invitations"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications"
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets"
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global platform configuration"
+    }
+  }
+}

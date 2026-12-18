@@ -1,0 +1,6 @@
+{
+  "name": "AuraForge",
+  "description": "AI-powered website builder SaaS platform with visual block editing, Monaco code studio, live publishing, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
